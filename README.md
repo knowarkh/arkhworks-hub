@@ -100,8 +100,8 @@ npm install
 - [x] Intégration de l'identité visuelle (`public/favicon.svg`, `src/components/Logo.astro`, thèmes Dark/Light)
 - [x] Modèle de données `src/data/projects.ts` + dictionnaire i18n FR/EN
 - [x] Composants Bento (`ProjectCard.astro`, `LabSection.astro`) et page unique `src/pages/index.astro`
-- [ ] Miniatures `16:10` WebP/AVIF (`public/previews/`) + SEO (`robots.txt`, `sitemap.xml`, OpenGraph)
-- [ ] Déploiement Vercel sur le domaine racine + branchement des sous-domaines CNAME et du lien Ko-fi
+- [x] SEO (`robots.txt`, `sitemap.xml`, `og-image.png`) et police Inter auto-hébergée
+- [ ] Déploiement Vercel sur `arkhworks.com` + branchement des sous-domaines CNAME et du lien Ko-fi
 
 ---
 
