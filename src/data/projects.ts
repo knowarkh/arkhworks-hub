@@ -26,6 +26,7 @@ export interface HubProject {
   status: ProjectStatus;
   visible: boolean;      // Permet de préparer une fiche sans la publier
   featured?: boolean;    // Mise en avant en haut de grille Bento
+  comingSoon?: boolean;  // Affiche le sous-domaine cible mais désactive le CTA (« Bientôt disponible »)
   accentColor: AccentColor;
   url?: string;          // Lien principal (sous-domaine, démo, vidéo, Itch.io...)
   repoUrl?: string;      // Lien GitHub (affiché uniquement si public)
@@ -33,7 +34,7 @@ export interface HubProject {
   title: string;
   tagline: LocalizedText;
   description: LocalizedText;
-  highlights: LocalizedList;
+  highlights?: LocalizedList;
   ctaLabel?: LocalizedText;
   tags: string[];
 }
@@ -52,6 +53,7 @@ export const PROJECTS: readonly HubProject[] = [
     status: "beta",
     visible: true,
     featured: true,
+    comingSoon: true,
     accentColor: "amber",
     url: `https://innersleeve.${SITE_CONFIG.domain}`,
     title: "InnerSleeve",
@@ -87,6 +89,7 @@ export const PROJECTS: readonly HubProject[] = [
     status: "beta",
     visible: true,
     featured: true,
+    comingSoon: true,
     accentColor: "indigo",
     url: `https://stagecleared.${SITE_CONFIG.domain}`,
     title: "StageCleared",
@@ -122,6 +125,7 @@ export const PROJECTS: readonly HubProject[] = [
     status: "alpha",
     visible: true,
     featured: true,
+    comingSoon: true,
     accentColor: "sky",
     url: `https://solarsystem.${SITE_CONFIG.domain}`,
     title: "Solar System 3D",

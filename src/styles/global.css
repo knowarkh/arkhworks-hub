@@ -40,8 +40,8 @@ html.dark {
     background-color: var(--bg);
     color: var(--text-primary);
     font-family:
+      "Inter Variable",
       "Inter",
-      "Geist",
       system-ui,
       -apple-system,
       BlinkMacSystemFont,
