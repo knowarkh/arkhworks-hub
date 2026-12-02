@@ -1,0 +1,56 @@
+---
+interface Props {
+  variant?: "horizontal" | "stacked";
+  size?: "sm" | "md" | "lg";
+  class?: string;
+}
+
+const { variant = "horizontal", size = "md", class: className = "" } = Astro.props;
+
+const glyphSizeClasses: Record<NonNullable<Props["size"]>, string> = {
+  sm: "h-4 w-auto",
+  md: "h-5 w-auto",
+  lg: "h-8 w-auto",
+};
+
+const wordmarkSizeClasses: Record<NonNullable<Props["size"]>, string> = {
+  sm: "text-base",
+  md: "text-xl",
+  lg: "text-3xl",
+};
+
+const isStacked = variant === "stacked";
+---
+
+<span
+  class:list={[
+    "inline-flex select-none items-center text-[var(--text-primary)]",
+    isStacked ? "flex-col gap-2.5 text-center" : "flex-row gap-2.5",
+    className,
+  ]}
+  aria-label="ArkhWorks"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 7 46 22"
+    fill="none"
+    aria-hidden="true"
+    class:list={["shrink-0", glyphSizeClasses[size]]}
+  >
+    <!-- Micro-glyphe AW géométrique -->
+    <path d="M 2 27 L 8.5 16 L 12.7 16 L 6.2 27 Z" fill="currentColor" />
+    <path d="M 11.5 9 L 15.7 9 L 25.7 27 L 21.5 27 Z" fill="currentColor" />
+    <path d="M 20.5 9 L 24.7 9 L 34.7 27 L 30.5 27 Z" fill="currentColor" />
+    <!-- Étincelle dorée -->
+    <path d="M 33.5 20 L 40 9 L 44.2 9 L 37.7 20 Z" fill="#F59E0B" />
+  </svg>
+
+  <span
+    class:list={[
+      "font-sans leading-none tracking-[-0.025em]",
+      wordmarkSizeClasses[size],
+    ]}
+  >
+    <span class="font-semibold text-[var(--text-primary)]">arkh</span><span class="font-normal text-[var(--text-muted)]">works</span>
+  </span>
+</span>

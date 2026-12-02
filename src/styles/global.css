@@ -1,1 +1,133 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   ArkhWorks Hub — Design Tokens « Bento Studio »
+   Thème sombre carbone (#0B0D10) par défaut + thème clair (#F8FAFC)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --bg-subtle: #f1f5f9;
+  --surface: #ffffff;
+  --surface-elevated: #f8fafc;
+  --border: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #64748b;
+  --accent-spark: #f59e0b;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #0b0d10;
+  --bg-subtle: #11151b;
+  --surface: #12161d;
+  --surface-elevated: #171c25;
+  --border: rgba(248, 250, 252, 0.09);
+  --border-strong: rgba(248, 250, 252, 0.18);
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent-spark: #f59e0b;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text-primary);
+    font-family:
+      "Inter",
+      "Geist",
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--bg);
+    color: var(--text-primary);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-spark);
+    outline-offset: 2px;
+  }
+}
+
+/* Cartes Bento & halos d'accent discrets par projet */
+.bento-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  transition:
+    border-color 200ms ease,
+    box-shadow 220ms ease,
+    transform 200ms ease;
+}
+
+.bento-card[data-accent="amber"]:hover,
+.bento-card[data-accent="amber"]:focus-within {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.18), 0 16px 40px -20px rgba(245, 158, 11, 0.35);
+}
+
+.bento-card[data-accent="indigo"]:hover,
+.bento-card[data-accent="indigo"]:focus-within {
+  border-color: rgba(99, 102, 241, 0.48);
+  box-shadow: 0 0 0 1px rgba(99, 102, 241, 0.2), 0 16px 40px -20px rgba(99, 102, 241, 0.38);
+}
+
+.bento-card[data-accent="sky"]:hover,
+.bento-card[data-accent="sky"]:focus-within {
+  border-color: rgba(56, 189, 248, 0.48);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2), 0 16px 40px -20px rgba(56, 189, 248, 0.35);
+}
+
+.bento-card[data-accent="rose"]:hover,
+.bento-card[data-accent="rose"]:focus-within {
+  border-color: rgba(244, 63, 94, 0.45);
+  box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.18), 0 16px 40px -20px rgba(244, 63, 94, 0.35);
+}
+
+.bento-card[data-accent="emerald"]:hover,
+.bento-card[data-accent="emerald"]:focus-within {
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18), 0 16px 40px -20px rgba(16, 185, 129, 0.35);
+}
+
+/* Bascule i18n FR / EN sans hydratation JS lourde */
+html[data-lang="en"] [data-i18n-lang="fr"],
+html[data-lang="fr"] [data-i18n-lang="en"] {
+  display: none !important;
+}
+
+/* Grille discrète pour l'aperçu par défaut des cartes 16:10 */
+.preview-dot-grid {
+  background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
