@@ -63,7 +63,7 @@ export const I18N: Record<Locale, Dictionary> = {
       pillars: [
         "Sans pub",
         "Zéro traceur intrusif",
-        "Fait main (avec un peu d'IA)",
+        "Fait main (avec un peu d'IA !)",
       ],
     },
     filters: {
@@ -122,7 +122,7 @@ export const I18N: Record<Locale, Dictionary> = {
       pillars: [
         "Ad-free",
         "Privacy-first",
-        "Handcrafted (with a bit of AI)",
+        "Handcrafted (with a bit of AI!)",
       ],
     },
     filters: {

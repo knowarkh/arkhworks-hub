@@ -295,7 +295,7 @@ const availableCategories = Array.from(
 
     <main class="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20">
       <!-- 2. Hero compact -->
-      <section aria-labelledby="hero-heading" class="max-w-3xl">
+      <section aria-labelledby="hero-heading" class="max-w-4xl">
         <p
           class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-amber-600 uppercase dark:text-amber-400"
         >
@@ -307,31 +307,35 @@ const availableCategories = Array.from(
 
         <h1
           id="hero-heading"
-          class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+          class="mt-4 text-balance text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
         >
           <span data-i18n-lang="fr">{I18N.fr.hero.title}</span>
           <span data-i18n-lang="en">{I18N.en.hero.title}</span>
         </h1>
 
         <p
-          class="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+          class="mt-4 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
         >
           <span data-i18n-lang="fr">{I18N.fr.hero.subtitle}</span>
           <span data-i18n-lang="en">{I18N.en.hero.subtitle}</span>
         </p>
 
-        <!-- 3 piliers -->
+        <!-- 3 piliers (ligne éditoriale sobre avec séparateurs /) -->
         <ul
-          class="mt-6 flex flex-wrap items-center gap-2"
+          class="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-medium text-[var(--text-muted)] sm:text-sm"
           aria-label="Principes"
         >
           {
             I18N.fr.hero.pillars.map((pillarFr, index) => (
-              <li class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
-                <span
-                  class="h-1 w-1 rounded-full bg-amber-500/90"
-                  aria-hidden="true"
-                />
+              <li class="inline-flex items-center gap-2.5">
+                {index > 0 && (
+                  <span
+                    class="font-normal text-amber-500/75 select-none"
+                    aria-hidden="true"
+                  >
+                    /
+                  </span>
+                )}
                 <span data-i18n-lang="fr">{pillarFr}</span>
                 <span data-i18n-lang="en">{I18N.en.hero.pillars[index]}</span>
               </li>
