@@ -3,7 +3,6 @@ export interface SiteConfig {
   readonly domain: string;
   readonly url: string;
   readonly githubUrl: string;
-  readonly contactUrl: string;
   readonly kofi: {
     readonly enabled: boolean;
     readonly url: string;
@@ -16,8 +15,6 @@ export const SITE_CONFIG: SiteConfig = {
   domain: "arkhworks.com",
   url: "https://arkhworks.com",
   githubUrl: "https://github.com/knowarkh",
-  // Jamais d'adresse e-mail brute exposée dans le DOM
-  contactUrl: "https://github.com/knowarkh",
   // Désactivé tant que la page Ko-fi n'est pas ouverte
   kofi: {
     enabled: false,

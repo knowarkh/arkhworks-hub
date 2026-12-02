@@ -6,7 +6,7 @@ export type ProjectCategory =
   | "animation"    // Films & courts-métrages 3D (Unreal Engine...)
   | "hardware-lab";// Raspberry Pi, companion apps, prototypes
 
-export type ProjectStatus = "live" | "beta" | "in-progress" | "concept";
+export type ProjectStatus = "live" | "beta" | "alpha" | "in-progress" | "concept";
 
 export type AccentColor = "amber" | "indigo" | "sky" | "rose" | "emerald";
 
@@ -119,7 +119,7 @@ export const PROJECTS: readonly HubProject[] = [
   {
     id: "solar-system-3d",
     category: "3d-game",
-    status: "live",
+    status: "alpha",
     visible: true,
     featured: true,
     accentColor: "sky",
@@ -146,8 +146,8 @@ export const PROJECTS: readonly HubProject[] = [
       ],
     },
     ctaLabel: {
-      fr: "Lancer la scène 3D",
-      en: "Launch 3D scene",
+      fr: "Ouvrir SolarSystem3D",
+      en: "Open SolarSystem3D",
     },
     tags: ["WebGL", "Three.js", "3D"],
   },
@@ -197,7 +197,11 @@ export const PROJECTS: readonly HubProject[] = [
   },
 ];
 
-const ACTIVE_STATUSES: ReadonlySet<ProjectStatus> = new Set(["live", "beta"]);
+const ACTIVE_STATUSES: ReadonlySet<ProjectStatus> = new Set([
+  "live",
+  "beta",
+  "alpha",
+]);
 const LAB_STATUSES: ReadonlySet<ProjectStatus> = new Set(["in-progress", "concept"]);
 
 /** Projets actifs publiés dans la grille principale Bento. */

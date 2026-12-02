@@ -40,16 +40,15 @@ export interface Dictionary {
     tagline: string;
     github: string;
     kofi: string;
-    contact: string;
   };
 }
 
 export const I18N: Record<Locale, Dictionary> = {
   fr: {
     meta: {
-      title: "ArkhWorks — Atelier créatif indépendant",
+      title: "ArkhWorks — Apps web, 3D temps réel et projets perso",
       description:
-        "Des apps, des mondes 3D et des objets numériques pensés avec soin : InnerSleeve, StageCleared, Solar System 3D et expérimentations.",
+        "De la musique au jeu vidéo en passant par le cinéma : InnerSleeve, StageCleared, Solar System 3D et quelques projets construits sur mon temps libre.",
     },
     nav: {
       switchLang: "Passer en anglais",
@@ -57,11 +56,15 @@ export const I18N: Record<Locale, Dictionary> = {
       kofi: "Ko-fi",
     },
     hero: {
-      eyebrow: "ATELIER CRÉATIF INDÉPENDANT",
-      title: "Des apps, des mondes 3D et des objets numériques pensés avec soin.",
+      eyebrow: "ARKHWORKS",
+      title: "Apps web, 3D temps réel et projets perso.",
       subtitle:
-        "Musique, jeu vidéo, cinéma, 3D temps réel et prototypes : un terrain de jeu personnel où chaque projet privilégie la vitesse, la simplicité et le respect de la vie privée.",
-      pillars: ["Sans pub", "Zéro traceur intrusif", "Fait main"],
+        "De la musique au jeu vidéo en passant par le cinéma : quelques outils et expériences construits sur mon temps libre.",
+      pillars: [
+        "Sans pub",
+        "Zéro traceur intrusif",
+        "Fait main (avec un peu d'IA)",
+      ],
     },
     filters: {
       all: "Tout voir",
@@ -73,6 +76,7 @@ export const I18N: Record<Locale, Dictionary> = {
     status: {
       live: "En ligne",
       beta: "Bêta",
+      alpha: "Alpha",
       "in-progress": "En atelier",
       concept: "Exploration",
     },
@@ -97,14 +101,13 @@ export const I18N: Record<Locale, Dictionary> = {
       tagline: "Conçu avec soin • Sans pub ni traceurs",
       github: "GitHub",
       kofi: "Ko-fi",
-      contact: "Contact",
     },
   },
   en: {
     meta: {
-      title: "ArkhWorks — Independent Creative Lab",
+      title: "ArkhWorks — Web apps, real-time 3D, and side projects",
       description:
-        "Thoughtfully crafted apps, 3D worlds, and digital experiments: InnerSleeve, StageCleared, Solar System 3D, and more.",
+        "From music to gaming and cinema: InnerSleeve, StageCleared, Solar System 3D, and a few tools built in my spare time.",
     },
     nav: {
       switchLang: "Switch to French",
@@ -112,11 +115,15 @@ export const I18N: Record<Locale, Dictionary> = {
       kofi: "Ko-fi",
     },
     hero: {
-      eyebrow: "INDEPENDENT CREATIVE LAB",
-      title: "Thoughtfully crafted apps, 3D worlds, and digital experiments.",
+      eyebrow: "ARKHWORKS",
+      title: "Web apps, real-time 3D, and side projects.",
       subtitle:
-        "Music, gaming, cinema, real-time 3D, and prototypes — a personal workshop where every project prioritizes speed, clarity, and privacy.",
-      pillars: ["Ad-free", "Privacy-first", "Crafted independently"],
+        "From music to gaming and cinema — a few tools and experiments built in my spare time.",
+      pillars: [
+        "Ad-free",
+        "Privacy-first",
+        "Handcrafted (with a bit of AI)",
+      ],
     },
     filters: {
       all: "All",
@@ -128,6 +135,7 @@ export const I18N: Record<Locale, Dictionary> = {
     status: {
       live: "Live",
       beta: "Beta",
+      alpha: "Alpha",
       "in-progress": "In the works",
       concept: "Exploring",
     },
@@ -152,7 +160,6 @@ export const I18N: Record<Locale, Dictionary> = {
       tagline: "Crafted with care • Ad-free & privacy-first",
       github: "GitHub",
       kofi: "Ko-fi",
-      contact: "Contact",
     },
   },
 };

@@ -112,6 +112,26 @@ html[data-lang="fr"] [data-i18n-lang="en"] {
   display: none !important;
 }
 
+/* Pastille coulissante FR / EN (rail tactile façon lootbase) */
+.lang-slider {
+  transform: translateX(0%);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html[data-lang="en"] .lang-slider {
+  transform: translateX(100%);
+}
+
+/* Pastille coulissante Soleil / Lune (rail tactile façon lootbase) */
+.theme-thumb {
+  transform: translateX(0);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.dark .theme-thumb {
+  transform: translateX(1.75rem);
+}
+
 /* Grille discrète pour l'aperçu par défaut des cartes 16:10 */
 .preview-dot-grid {
   background-image: radial-gradient(var(--border-strong) 1px, transparent 1px);
