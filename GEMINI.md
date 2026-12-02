@@ -68,6 +68,6 @@ La documentation du projet est centralisée dans [`docs/`](./docs/README.md) :
 - **En place :** Initialisation Astro 7.4 + Tailwind CSS v4 (`@tailwindcss/vite`), configuration Git locale (`knowarkh`), documentation projet (`README.md`, `AGENTS.md`, `GEMINI.md`, `docs/cahier-des-charges.md`), maquettes et SVGs du logo ArkhWorks.
 - **Prochaines étapes :**
   1. Intégration du logo (`public/favicon.svg` + `src/components/Logo.astro`) et du système de thème Dark/Light (`src/styles/global.css`).
-  2. Création du modèle de données typé `src/data/projects.ts` (3 projets actifs + 4 pistes *Dans l'atelier*) et des traductions FR/EN.
+  2. Création du modèle de données typé `src/data/projects.ts` (3 projets actifs + 2 pistes *Dans l'atelier*) et des traductions FR/EN.
   3. Construction des composants Bento (`ProjectCard.astro`, `LabSection.astro`) et de la page unique `src/pages/index.astro`.
   4. Ajout des miniatures `16:10` dans `public/previews/`, SEO (`robots.txt`, `sitemap.xml`, OpenGraph) et déploiement Vercel sur le domaine racine.

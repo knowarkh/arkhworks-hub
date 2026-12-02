@@ -113,7 +113,7 @@ export interface HubProject {
 1. **Barre supérieure minimaliste :** Logo `arkhworks` à gauche ; bascule **FR / EN**, Thème **Dark/Light** et lien **Ko-fi** discret à droite.
 2. **Hero compact :** Sur-titre, titre court (H1), accroche générisée (multi-disciplines), 3 piliers (*Sans pub • Zéro traceur intrusif • Fait main*).
 3. **Grille principale « Projets » :** Cartes interactives des projets publiés (*InnerSleeve*, *StageCleared*, *Solar System 3D*), avec aperçu visuel `16:10`, statut, 2–3 points forts et bouton d'ouverture directe.
-4. **Section secondaire « Dans l'atelier » (repliable ou compacte) :** Petites cartes sobres listant les pistes en cours / à venir (*Cinéma & Séries*, *Pilotage Spatial 3D/VR*, *Animation Unreal*, *Labo Raspberry Pi*) sans promettre de date.
+4. **Section secondaire « Dans l'atelier » (repliable ou compacte) :** Petites cartes sobres listant les pistes en cours / à venir (*Cinéma & Séries*, *Animation Unreal*) sans promettre de date.
 5. **Bloc « Philosophie & Soutien » :** 3 lignes sur la démarche + bouton discret Ko-fi commun à tous les projets.
 6. **Footer sobre :** Copyright, GitHub, Ko-fi, Contact (lien formulaire ou alias, jamais d'e-mail brut exposé).
 
@@ -176,9 +176,7 @@ export interface HubProject {
 | Idée future | Libellé FR | Libellé EN | Catégorie |
 |---|---|---|---|
 | **Cinéma & Séries** | *Archive Cinéma & Séries* — L'esprit InnerSleeve appliqué au 7e art : réalisateurs, sagas, coulisses et culture pop. | *Cinema & Series Archive* — The InnerSleeve spirit applied to film & TV: directors, sagas, behind-the-scenes, and pop culture. | Apps Web |
-| **Pilotage Spatial** | *Pilotage Spatial (Unreal / VR)* — Prototype de jeu de vol spatial temps réel et exploration en réalité virtuelle. | *Space Flight Game (Unreal / VR)* — Real-time space piloting game prototype and VR exploration. | 3D & Jeux |
 | **Animation 3D** | *Court-métrage d'animation* — Expérimentation de narration et de mise en scène temps réel sous Unreal Engine. | *3D Animated Short* — Real-time storytelling and filmmaking experiment powered by Unreal Engine. | Animation |
-| **Labo Hardware** | *Prototypes Raspberry Pi & Companion Apps* — Petits projets physiques et compagnons dédiés autour de mes univers favoris. | *Raspberry Pi & Companion Apps* — Small hardware builds and dedicated companion tools around favorite topics. | Labo & Hardware |
 
 ### 5.5 Soutien (Ko-fi) & Footer
 

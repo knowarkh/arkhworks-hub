@@ -22,9 +22,7 @@
 
 ### Dans l'atelier (pistes futures)
 - **Archive Cinéma & Séries** — L'esprit InnerSleeve appliqué au 7e art.
-- **Pilotage Spatial (Unreal / VR)** — Prototype de vol spatial temps réel et exploration VR.
 - **Court-métrage d'animation 3D** — Narration temps réel sous Unreal Engine.
-- **Labo Hardware** — Prototypes Raspberry Pi & companion apps.
 
 > **Règle de confidentialité :** Les outils strictement personnels ou privés restent en dehors de ce Hub public et ne sont jamais listés ni référencés ici.
 
@@ -99,9 +97,9 @@ npm install
 ## 🗺️ Feuille de Route
 
 - [x] Initialisation Astro 7.4 + Tailwind CSS v4 + documentation projet
-- [ ] Intégration de l'identité visuelle (`public/favicon.svg`, `src/components/Logo.astro`, thèmes Dark/Light)
-- [ ] Modèle de données `src/data/projects.ts` + dictionnaire i18n FR/EN
-- [ ] Composants Bento (`ProjectCard.astro`, `LabSection.astro`) et page unique `src/pages/index.astro`
+- [x] Intégration de l'identité visuelle (`public/favicon.svg`, `src/components/Logo.astro`, thèmes Dark/Light)
+- [x] Modèle de données `src/data/projects.ts` + dictionnaire i18n FR/EN
+- [x] Composants Bento (`ProjectCard.astro`, `LabSection.astro`) et page unique `src/pages/index.astro`
 - [ ] Miniatures `16:10` WebP/AVIF (`public/previews/`) + SEO (`robots.txt`, `sitemap.xml`, OpenGraph)
 - [ ] Déploiement Vercel sur le domaine racine + branchement des sous-domaines CNAME et du lien Ko-fi
 
