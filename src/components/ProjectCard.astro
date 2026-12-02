@@ -111,11 +111,23 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
               accent.glow,
             ]}
           />
-          <span class="relative text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-            {project.title}
-          </span>
+          {project.logo ? (
+            <img
+              src={project.logo}
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+              class="relative size-14 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+            />
+          ) : (
+            <span class="relative text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+              {project.title}
+            </span>
+          )}
           {hostname && (
-            <span class="relative mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-sm">
+            <span class="relative mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-sm">
               <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} />
               {hostname}
             </span>

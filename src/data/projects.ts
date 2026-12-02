@@ -30,6 +30,7 @@ export interface HubProject {
   accentColor: AccentColor;
   url?: string;          // Lien principal (sous-domaine, démo, vidéo, Itch.io...)
   repoUrl?: string;      // Lien GitHub (affiché uniquement si public)
+  logo?: string;         // Logo vectoriel SVG (dans /logos/)
   previewImage?: string; // Miniature 16:10 optimisée (WebP/AVIF dans /previews/)
   title: string;
   tagline: LocalizedText;
@@ -41,48 +42,12 @@ export interface HubProject {
 
 /**
  * Unique source de vérité du catalogue ArkhWorks Hub.
- * - Statuts "live" | "beta" -> affichés dans la grille Bento principale.
+ * - Statuts "live" | "beta" | "alpha" -> affichés dans la grille Bento principale.
  * - Statuts "in-progress" | "concept" -> affichés dans la section « Dans l'atelier ».
  * - Règle de confidentialité : aucun outil strictement personnel/privé ne doit être listé ici.
  */
 export const PROJECTS: readonly HubProject[] = [
   // ── Projets actifs (Grille principale Bento) ──────────────────────────────
-  {
-    id: "innersleeve",
-    category: "web-app",
-    status: "beta",
-    visible: true,
-    featured: true,
-    comingSoon: true,
-    accentColor: "amber",
-    url: `https://innersleeve.${SITE_CONFIG.domain}`,
-    title: "InnerSleeve",
-    tagline: {
-      fr: "Sous-pochettes numériques & guides d'écoute audiophiles.",
-      en: "Digital inner sleeves & audiophile listening guides.",
-    },
-    description: {
-      fr: "Redécouvrez l'expérience des pochettes vinyles : coulisses de studio, influences et samples reliés, tracklists vérifiées et conseils d'écoute selon votre matériel.",
-      en: "Rediscover the physical inner sleeve ritual: studio stories, connected musical roots and samples, verified tracklists, and tailored listening guidance.",
-    },
-    highlights: {
-      fr: [
-        "Crédits, studios & tracklists vérifiés",
-        "Arbre d'influences & samples reliés",
-        "Guide d'écoute & recommandations matériel",
-      ],
-      en: [
-        "Verified studio credits & tracklists",
-        "Connected musical roots & samples",
-        "Listening guide & gear matching",
-      ],
-    },
-    ctaLabel: {
-      fr: "Ouvrir InnerSleeve",
-      en: "Open InnerSleeve",
-    },
-    tags: ["Musique", "Hi-Fi", "PWA"],
-  },
   {
     id: "stagecleared",
     category: "web-app",
@@ -92,6 +57,7 @@ export const PROJECTS: readonly HubProject[] = [
     comingSoon: true,
     accentColor: "indigo",
     url: `https://stagecleared.${SITE_CONFIG.domain}`,
+    logo: "/logos/stagecleared.svg",
     title: "StageCleared",
     tagline: {
       fr: "Votre carnet ludique 100 % Local-First.",
@@ -120,6 +86,43 @@ export const PROJECTS: readonly HubProject[] = [
     tags: ["Jeux vidéo", "Local-First", "PWA"],
   },
   {
+    id: "innersleeve",
+    category: "web-app",
+    status: "beta",
+    visible: true,
+    featured: true,
+    comingSoon: true,
+    accentColor: "amber",
+    url: `https://innersleeve.${SITE_CONFIG.domain}`,
+    logo: "/logos/innersleeve.svg",
+    title: "InnerSleeve",
+    tagline: {
+      fr: "Sous-pochettes numériques & guides d'écoute audiophiles.",
+      en: "Digital inner sleeves & audiophile listening guides.",
+    },
+    description: {
+      fr: "Redécouvrez l'expérience des pochettes vinyles : coulisses de studio, influences et samples reliés, tracklists vérifiées et conseils d'écoute selon votre matériel.",
+      en: "Rediscover the physical inner sleeve ritual: studio stories, connected musical roots and samples, verified tracklists, and tailored listening guidance.",
+    },
+    highlights: {
+      fr: [
+        "Crédits, studios & tracklists vérifiés",
+        "Arbre d'influences & samples reliés",
+        "Guide d'écoute & recommandations matériel",
+      ],
+      en: [
+        "Verified studio credits & tracklists",
+        "Connected musical roots & samples",
+        "Listening guide & gear matching",
+      ],
+    },
+    ctaLabel: {
+      fr: "Ouvrir InnerSleeve",
+      en: "Open InnerSleeve",
+    },
+    tags: ["Musique", "Hi-Fi", "PWA"],
+  },
+  {
     id: "solar-system-3d",
     category: "3d-game",
     status: "alpha",
@@ -128,6 +131,7 @@ export const PROJECTS: readonly HubProject[] = [
     comingSoon: true,
     accentColor: "sky",
     url: `https://solarsystem.${SITE_CONFIG.domain}`,
+    logo: "/logos/solarsystem.svg",
     title: "Solar System 3D",
     tagline: {
       fr: "Exploration interactive du système solaire en temps réel.",
