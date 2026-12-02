@@ -1,0 +1,260 @@
+---
+import type { AccentColor, HubProject } from "../data/projects";
+import { I18N } from "../data/i18n";
+import { sanitizeHttpsUrl } from "../data/site";
+
+interface Props {
+  project: HubProject;
+}
+
+const { project } = Astro.props;
+
+const safeUrl = sanitizeHttpsUrl(project.url);
+const safeRepoUrl = sanitizeHttpsUrl(project.repoUrl);
+
+const hostname = safeUrl ? new URL(safeUrl).hostname : undefined;
+
+const accentStyles: Record<
+  AccentColor,
+  {
+    dot: string;
+    badge: string;
+    glow: string;
+    cta: string;
+    bullet: string;
+  }
+> = {
+  amber: {
+    dot: "bg-amber-500",
+    badge:
+      "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-300",
+    glow: "from-amber-500/20 via-amber-500/5 to-transparent",
+    cta: "bg-amber-500/15 text-amber-800 hover:bg-amber-500/25 border-amber-500/30 dark:text-amber-200 dark:hover:bg-amber-500/25",
+    bullet: "bg-amber-500/80",
+  },
+  indigo: {
+    dot: "bg-indigo-500",
+    badge:
+      "border-indigo-500/30 bg-indigo-500/10 text-indigo-700 dark:text-indigo-300",
+    glow: "from-indigo-500/20 via-indigo-500/5 to-transparent",
+    cta: "bg-indigo-500/15 text-indigo-800 hover:bg-indigo-500/25 border-indigo-500/30 dark:text-indigo-200 dark:hover:bg-indigo-500/25",
+    bullet: "bg-indigo-500/80",
+  },
+  sky: {
+    dot: "bg-sky-500",
+    badge: "border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300",
+    glow: "from-sky-500/20 via-sky-500/5 to-transparent",
+    cta: "bg-sky-500/15 text-sky-800 hover:bg-sky-500/25 border-sky-500/30 dark:text-sky-200 dark:hover:bg-sky-500/25",
+    bullet: "bg-sky-500/80",
+  },
+  rose: {
+    dot: "bg-rose-500",
+    badge: "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300",
+    glow: "from-rose-500/20 via-rose-500/5 to-transparent",
+    cta: "bg-rose-500/15 text-rose-800 hover:bg-rose-500/25 border-rose-500/30 dark:text-rose-200 dark:hover:bg-rose-500/25",
+    bullet: "bg-rose-500/80",
+  },
+  emerald: {
+    dot: "bg-emerald-500",
+    badge:
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
+    glow: "from-emerald-500/20 via-emerald-500/5 to-transparent",
+    cta: "bg-emerald-500/15 text-emerald-800 hover:bg-emerald-500/25 border-emerald-500/30 dark:text-emerald-200 dark:hover:bg-emerald-500/25",
+    bullet: "bg-emerald-500/80",
+  },
+};
+
+const accent = accentStyles[project.accentColor];
+const ctaFr = project.ctaLabel?.fr ?? I18N.fr.projects.defaultCta;
+const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
+---
+
+<article
+  class="bento-card group relative flex flex-col overflow-hidden rounded-2xl"
+  data-project-card
+  data-category={project.category}
+  data-accent={project.accentColor}
+>
+  <!-- Aperçu visuel 16:10 -->
+  <div
+    class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]"
+  >
+    {
+      project.previewImage ? (
+        <img
+          src={project.previewImage}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      ) : (
+        <div class="preview-dot-grid relative flex h-full w-full flex-col items-center justify-center p-5">
+          <div
+            class:list={[
+              "pointer-events-none absolute inset-0 bg-gradient-to-br opacity-90",
+              accent.glow,
+            ]}
+          />
+          <span class="relative font-semibold tracking-tight text-lg text-[var(--text-primary)]">
+            {project.title}
+          </span>
+          {hostname && (
+            <span class="relative mt-2 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-sm">
+              <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} />
+              {hostname}
+            </span>
+          )}
+        </div>
+      )
+    }
+
+    <!-- Badge statut flottant -->
+    <div class="absolute top-3 right-3">
+      <span
+        class:list={[
+          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium backdrop-blur-md",
+          accent.badge,
+        ]}
+      >
+        <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} aria-hidden="true" />
+        <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
+        <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+      </span>
+    </div>
+  </div>
+
+  <!-- Contenu principal -->
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <h3 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+          {project.title}
+        </h3>
+        <p class="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+          <span data-i18n-lang="fr">{project.tagline.fr}</span>
+          <span data-i18n-lang="en">{project.tagline.en}</span>
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
+      <span data-i18n-lang="fr">{project.description.fr}</span>
+      <span data-i18n-lang="en">{project.description.en}</span>
+    </p>
+
+    <!-- Points forts -->
+    {
+      project.highlights.fr.length > 0 && (
+        <ul
+          class="mt-4 space-y-1.5 text-xs text-[var(--text-secondary)]"
+          data-i18n-lang="fr"
+        >
+          {project.highlights.fr.map((item) => (
+            <li class="flex items-center gap-2">
+              <span
+                class:list={["h-1 w-1 shrink-0 rounded-full", accent.bullet]}
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    {
+      project.highlights.en.length > 0 && (
+        <ul
+          class="mt-4 space-y-1.5 text-xs text-[var(--text-secondary)]"
+          data-i18n-lang="en"
+        >
+          {project.highlights.en.map((item) => (
+            <li class="flex items-center gap-2">
+              <span
+                class:list={["h-1 w-1 shrink-0 rounded-full", accent.bullet]}
+                aria-hidden="true"
+              />
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+
+    <!-- Tags -->
+    <div class="mt-4 flex flex-wrap gap-1.5">
+      {
+        project.tags.map((tag) => (
+          <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+            {tag}
+          </span>
+        ))
+      }
+    </div>
+
+    <!-- Pied de carte : CTA principal + lien dépôt si public -->
+    <div class="mt-auto flex items-center gap-2 pt-6">
+      {
+        safeUrl ? (
+          <a
+            href={safeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class:list={[
+              "inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
+              accent.cta,
+            ]}
+          >
+            <span data-i18n-lang="fr">{ctaFr}</span>
+            <span data-i18n-lang="en">{ctaEn}</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+        ) : (
+          <span class="inline-flex flex-1 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-muted)]">
+            <span data-i18n-lang="fr">{I18N.fr.projects.comingSoon}</span>
+            <span data-i18n-lang="en">{I18N.en.projects.comingSoon}</span>
+          </span>
+        )
+      }
+
+      {
+        safeRepoUrl && (
+          <a
+            href={safeRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            aria-label={`${project.title} — GitHub`}
+            title="GitHub"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-4 w-4"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              />
+            </svg>
+          </a>
+        )
+      }
+    </div>
+  </div>
+</article>

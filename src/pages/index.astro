@@ -1,16 +1,444 @@
 ---
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import LabSection from "../components/LabSection.astro";
+import {
+  getActiveProjects,
+  getLabProjects,
+  shouldShowCategoryFilters,
+  type ProjectCategory,
+} from "../data/projects";
+import { I18N } from "../data/i18n";
+import { SITE_CONFIG, sanitizeHttpsUrl } from "../data/site";
+
+const activeProjects = getActiveProjects();
+const labProjects = getLabProjects();
+const showFilters = shouldShowCategoryFilters();
+
+const kofiUrl = SITE_CONFIG.kofi.enabled
+  ? sanitizeHttpsUrl(SITE_CONFIG.kofi.url)
+  : undefined;
+
+const availableCategories = Array.from(
+  new Set(activeProjects.map((p) => p.category)),
+) as ProjectCategory[];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
+<!doctype html>
+<html lang="fr" data-lang="fr" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{I18N.fr.meta.title}</title>
+    <meta name="description" content={I18N.fr.meta.description} />
+    <link rel="canonical" href={SITE_CONFIG.url} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+
+    <!-- OpenGraph & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={SITE_CONFIG.url} />
+    <meta property="og:site_name" content={SITE_CONFIG.brand} />
+    <meta property="og:title" content={I18N.fr.meta.title} />
+    <meta property="og:description" content={I18N.fr.meta.description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={I18N.fr.meta.title} />
+    <meta name="twitter:description" content={I18N.fr.meta.description} />
+
+    <!-- Anti-FOUC : applique le thème (Dark par défaut) et la langue avant le premier rendu -->
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("arkhworks-theme");
+          const isDark = savedTheme ? savedTheme === "dark" : true;
+          document.documentElement.classList.toggle("dark", isDark);
+
+          const savedLang = localStorage.getItem("arkhworks-lang");
+          const browserEn =
+            !savedLang &&
+            typeof navigator !== "undefined" &&
+            navigator.language &&
+            navigator.language.toLowerCase().startsWith("en");
+          const lang = savedLang === "en" || browserEn ? "en" : "fr";
+          document.documentElement.dataset.lang = lang;
+          document.documentElement.lang = lang;
+        } catch {
+          // Repli silencieux sur dark + fr
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="selection:bg-amber-500/25 selection:text-[var(--text-primary)]">
+    <!-- Lueur d'ambiance très discrète en haut de page -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(245,158,11,0.08),transparent)]"
+    >
+    </div>
+
+    <!-- 1. Barre supérieure minimaliste -->
+    <header
+      class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-md"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6"
+      >
+        <a
+          href="/"
+          class="rounded-lg py-1 transition-opacity hover:opacity-90"
+          aria-label="ArkhWorks — Accueil"
+        >
+          <Logo variant="horizontal" size="md" />
+        </a>
+
+        <div class="flex items-center gap-2">
+          <!-- Bascule FR / EN -->
+          <div
+            class="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface)] p-0.5 text-xs font-medium"
+            role="group"
+            aria-label="Language"
+          >
+            <button
+              type="button"
+              data-lang-btn="fr"
+              class="rounded-lg px-2.5 py-1 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+              aria-pressed="true"
+            >
+              FR
+            </button>
+            <button
+              type="button"
+              data-lang-btn="en"
+              class="rounded-lg px-2.5 py-1 text-[var(--text-muted)] transition-colors hover:text-[var(--text-primary)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+
+          <!-- Bascule Dark / Light -->
+          <button
+            type="button"
+            id="theme-toggle"
+            class="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            aria-label={I18N.fr.nav.toggleTheme}
+            title="Dark / Light"
+          >
+            <!-- Icône Soleil (affichée en mode Dark pour passer en Light) -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="hidden h-4 w-4 dark:block"
+              aria-hidden="true"
+            >
+              <path
+                d="M10 2a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 2ZM10 15a.75.75 0 0 1 .75.75v1.5a.75.75 0 0 1-1.5 0v-1.5A.75.75 0 0 1 10 15ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM15.657 5.404a.75.75 0 1 0-1.06-1.06l-1.061 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM6.464 14.596a.75.75 0 1 0-1.06-1.06l-1.06 1.06a.75.75 0 0 0 1.06 1.06l1.06-1.06ZM18 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 18 10ZM5 10a.75.75 0 0 1-.75.75h-1.5a.75.75 0 0 1 0-1.5h1.5A.75.75 0 0 1 5 10ZM14.596 15.657a.75.75 0 0 0 1.06-1.06l-1.06-1.061a.75.75 0 1 0-1.06 1.06l1.06 1.06ZM5.404 6.464a.75.75 0 0 0 1.06-1.06l-1.06-1.06a.75.75 0 1 0-1.061 1.06l1.06 1.06Z"
+              />
+            </svg>
+            <!-- Icône Lune (affichée en mode Light pour passer en Dark) -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 20 20"
+              fill="currentColor"
+              class="block h-4 w-4 dark:hidden"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M7.455 2.004a.75.75 0 0 1 .26.77 7 7 0 0 0 9.958 7.967.75.75 0 0 1 1.067.853A8.5 8.5 0 1 1 6.647 1.921a.75.75 0 0 1 .808.083Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </button>
+
+          <!-- Lien Ko-fi discret (affiché uniquement si activé dans site.ts) -->
+          {
+            kofiUrl && (
+              <a
+                href={kofiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/20 sm:inline-flex dark:text-amber-300"
+              >
+                <span>{I18N.fr.nav.kofi}</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-20">
+      <!-- 2. Hero compact -->
+      <section aria-labelledby="hero-heading" class="max-w-3xl">
+        <p
+          class="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-amber-600 uppercase dark:text-amber-400"
+        >
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"
+          ></span>
+          <span data-i18n-lang="fr">{I18N.fr.hero.eyebrow}</span>
+          <span data-i18n-lang="en">{I18N.en.hero.eyebrow}</span>
+        </p>
+
+        <h1
+          id="hero-heading"
+          class="mt-4 text-3xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]"
+        >
+          <span data-i18n-lang="fr">{I18N.fr.hero.title}</span>
+          <span data-i18n-lang="en">{I18N.en.hero.title}</span>
+        </h1>
+
+        <p
+          class="mt-4 text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg"
+        >
+          <span data-i18n-lang="fr">{I18N.fr.hero.subtitle}</span>
+          <span data-i18n-lang="en">{I18N.en.hero.subtitle}</span>
+        </p>
+
+        <!-- 3 piliers -->
+        <ul
+          class="mt-6 flex flex-wrap items-center gap-2"
+          aria-label="Principes"
+        >
+          {
+            I18N.fr.hero.pillars.map((pillarFr, index) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs font-medium text-[var(--text-secondary)]">
+                <span
+                  class="h-1 w-1 rounded-full bg-amber-500/90"
+                  aria-hidden="true"
+                />
+                <span data-i18n-lang="fr">{pillarFr}</span>
+                <span data-i18n-lang="en">{I18N.en.hero.pillars[index]}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <!-- 3. Grille principale « Projets » -->
+      <section aria-labelledby="projects-heading" class="mt-12 sm:mt-14">
+        <div class="sr-only" id="projects-heading">
+          {I18N.fr.projects.sectionLabel}
+        </div>
+
+        {/* Barre de filtres automatique dès 4+ projets actifs */}
+        {
+          showFilters && (
+            <div
+              class="mb-6 flex flex-wrap items-center gap-2"
+              role="group"
+              aria-label="Category filters"
+            >
+              <button
+                type="button"
+                data-filter-btn="all"
+                aria-pressed="true"
+                class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] aria-pressed:border-[var(--border-strong)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+              >
+                <span data-i18n-lang="fr">{I18N.fr.filters.all}</span>
+                <span data-i18n-lang="en">{I18N.en.filters.all}</span>
+              </button>
+              {availableCategories.map((cat) => (
+                <button
+                  type="button"
+                  data-filter-btn={cat}
+                  aria-pressed="false"
+                  class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] aria-pressed:border-[var(--border-strong)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+                >
+                  <span data-i18n-lang="fr">{I18N.fr.filters[cat]}</span>
+                  <span data-i18n-lang="en">{I18N.en.filters[cat]}</span>
+                </button>
+              ))}
+            </div>
+          )
+        }
+
+        <div
+          class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+          data-projects-grid
+        >
+          {activeProjects.map((project) => <ProjectCard project={project} />)}
+        </div>
+      </section>
+
+      <!-- 4. Section secondaire « Dans l'atelier » -->
+      <LabSection projects={labProjects} />
+
+      <!-- 5. Bloc « Soutenir l'atelier » (Ko-fi — affiché uniquement si activé) -->
+      {
+        kofiUrl && (
+          <section
+            aria-labelledby="support-heading"
+            class="bento-card mt-14 rounded-2xl p-6 sm:mt-16 sm:p-7"
+            data-accent="amber"
+          >
+            <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <div class="max-w-xl">
+                <h2
+                  id="support-heading"
+                  class="text-base font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg"
+                >
+                  <span data-i18n-lang="fr">{I18N.fr.support.title}</span>
+                  <span data-i18n-lang="en">{I18N.en.support.title}</span>
+                </h2>
+                <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <span data-i18n-lang="fr">{I18N.fr.support.text}</span>
+                  <span data-i18n-lang="en">{I18N.en.support.text}</span>
+                </p>
+              </div>
+              <a
+                href={kofiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/15 px-4 py-2.5 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-500/25 dark:text-amber-200"
+              >
+                <span data-i18n-lang="fr">{I18N.fr.support.button}</span>
+                <span data-i18n-lang="en">{I18N.en.support.button}</span>
+              </a>
+            </div>
+          </section>
+        )
+      }
+    </main>
+
+    <!-- 6. Footer sobre -->
+    <footer class="border-t border-[var(--border)]">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+      >
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-medium text-[var(--text-secondary)]">
+            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brand}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span data-i18n-lang="fr">{I18N.fr.footer.tagline}</span>
+          <span data-i18n-lang="en">{I18N.en.footer.tagline}</span>
+        </div>
+
+        <nav
+          aria-label="Liens externes"
+          class="flex flex-wrap items-center gap-4"
+        >
+          <a
+            href={SITE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-[var(--text-primary)]"
+          >
+            {I18N.fr.footer.github}
+          </a>
+          {
+            kofiUrl && (
+              <a
+                href={kofiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="transition-colors hover:text-[var(--text-primary)]"
+              >
+                {I18N.fr.footer.kofi}
+              </a>
+            )
+          }
+          <a
+            href={SITE_CONFIG.contactUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="transition-colors hover:text-[var(--text-primary)]"
+          >
+            {I18N.fr.footer.contact}
+          </a>
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Micro-interactions client minimalistes (Langue, Thème, Filtres auto) -->
+    <script
+      is:inline
+      define:vars={{
+        titleFr: I18N.fr.meta.title,
+        titleEn: I18N.en.meta.title,
+        themeLabelFr: I18N.fr.nav.toggleTheme,
+        themeLabelEn: I18N.en.nav.toggleTheme,
+      }}
+    >
+      (() => {
+        const root = document.documentElement;
+        const langButtons = document.querySelectorAll("[data-lang-btn]");
+        const themeToggle = document.getElementById("theme-toggle");
+
+        function syncLangUI(lang) {
+          root.dataset.lang = lang;
+          root.lang = lang;
+          document.title = lang === "en" ? titleEn : titleFr;
+
+          if (themeToggle) {
+            themeToggle.setAttribute(
+              "aria-label",
+              lang === "en" ? themeLabelEn : themeLabelFr,
+            );
+          }
+
+          langButtons.forEach((btn) => {
+            const active = btn.getAttribute("data-lang-btn") === lang;
+            btn.setAttribute("aria-pressed", String(active));
+          });
+        }
+
+        syncLangUI(root.dataset.lang === "en" ? "en" : "fr");
+
+        langButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextLang =
+              btn.getAttribute("data-lang-btn") === "en" ? "en" : "fr";
+            try {
+              localStorage.setItem("arkhworks-lang", nextLang);
+            } catch {}
+            syncLangUI(nextLang);
+          });
+        });
+
+        if (themeToggle) {
+          themeToggle.addEventListener("click", () => {
+            const nextDark = !root.classList.contains("dark");
+            root.classList.toggle("dark", nextDark);
+            try {
+              localStorage.setItem(
+                "arkhworks-theme",
+                nextDark ? "dark" : "light",
+              );
+            } catch {}
+          });
+        }
+
+        // Filtres de catégorie (actifs automatiquement dès 4+ projets)
+        const filterButtons = document.querySelectorAll("[data-filter-btn]");
+        const projectCards = document.querySelectorAll("[data-project-card]");
+
+        if (filterButtons.length > 0 && projectCards.length > 0) {
+          filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const selected = btn.getAttribute("data-filter-btn") || "all";
+
+              filterButtons.forEach((b) => {
+                b.setAttribute("aria-pressed", String(b === btn));
+              });
+
+              projectCards.forEach((card) => {
+                const cat = card.getAttribute("data-category");
+                const visible = selected === "all" || cat === selected;
+                card.classList.toggle("hidden", !visible);
+              });
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
 </html>
