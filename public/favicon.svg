@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" fill="none">
-  <!-- Fond carbone arrondi -->
-  <rect width="48" height="48" rx="12" fill="#0B0D10" />
+  <!-- Fond rond noir carbone -->
+  <circle cx="24" cy="24" r="24" fill="#0B0D10" />
 
-  <!-- Micro-glyphe AW centré -->
-  <g transform="translate(3, 6) scale(0.92)">
+  <!-- Micro-glyphe AW centré optiquement dans le cercle -->
+  <g transform="translate(4.6, 8.9) scale(0.84)">
     <path d="M 2 27 L 8.5 16 L 12.7 16 L 6.2 27 Z" fill="#F8FAFC" />
     <path d="M 11.5 9 L 15.7 9 L 25.7 27 L 21.5 27 Z" fill="#F8FAFC" />
     <path d="M 20.5 9 L 24.7 9 L 34.7 27 L 30.5 27 Z" fill="#F8FAFC" />
