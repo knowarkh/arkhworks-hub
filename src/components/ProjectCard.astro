@@ -90,162 +90,334 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
   data-category={project.category}
   data-accent={project.accentColor}
 >
-  <!-- Aperçu visuel 16:10 -->
-  <div
-    class="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]"
-  >
-    {
-      project.previewImage ? (
-        <img
-          src={project.previewImage}
-          alt={project.title}
-          loading="lazy"
-          decoding="async"
-          class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-        />
-      ) : (
-        <div class="preview-dot-grid relative flex h-full w-full flex-col items-center justify-center p-5">
-          <div
-            class:list={[
-              "pointer-events-none absolute inset-0 bg-gradient-to-br opacity-90",
-              accent.glow,
-            ]}
+  <!-- ======================================================================
+       1. VERSION MOBILE (< md) : Carte compacte dépliable (<details> natif)
+       Permet de voir les 3 projets d'un coup d'œil dès le premier écran.
+       ====================================================================== -->
+  <details class="group/card md:hidden">
+    <summary
+      class="flex cursor-pointer list-none items-center gap-3.5 p-3.5 select-none [&::-webkit-details-marker]:hidden"
+    >
+      {
+        project.logo ? (
+          <img
+            src={project.logo}
+            alt=""
+            width="44"
+            height="44"
+            loading="lazy"
+            decoding="async"
+            class="size-11 shrink-0 drop-shadow-sm"
           />
-          {project.logo ? (
-            <img
-              src={project.logo}
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-              decoding="async"
-              class="relative size-14 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <span class="relative text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-              {project.title}
-            </span>
-          )}
-          {hostname && (
-            <span class="relative mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-sm">
-              <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} />
-              {hostname}
-            </span>
-          )}
-        </div>
-      )
-    }
-
-    <!-- Badge statut sémantique flottant -->
-    <div class="absolute top-3 right-3">
-      <span
-        class:list={[
-          "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium backdrop-blur-md",
-          statusBadge.badge,
-        ]}
-      >
-        <span
-          class:list={["h-1.5 w-1.5 rounded-full", statusBadge.dot]}
-          aria-hidden="true"></span>
-        <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
-        <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
-      </span>
-    </div>
-  </div>
-
-  <!-- Contenu principal allégé pour un scan rapide -->
-  <div class="flex flex-1 flex-col p-5 sm:p-6">
-    <h3 class="text-lg font-semibold tracking-tight text-[var(--text-primary)]">
-      {project.title}
-    </h3>
-
-    <p class="mt-1 text-sm font-medium text-[var(--text-secondary)]">
-      <span data-i18n-lang="fr">{project.tagline.fr}</span>
-      <span data-i18n-lang="en">{project.tagline.en}</span>
-    </p>
-
-    <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
-      <span data-i18n-lang="fr">{project.description.fr}</span>
-      <span data-i18n-lang="en">{project.description.en}</span>
-    </p>
-
-    <!-- Tags -->
-    <div class="mt-4 flex flex-wrap gap-1.5">
-      {
-        project.tags.map((tag) => (
-          <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-            {tag}
-          </span>
-        ))
-      }
-    </div>
-
-    <!-- Pied de carte : CTA principal (ou « Bientôt disponible » si sous-domaine non actif) -->
-    <div class="mt-auto flex items-center gap-2 pt-6">
-      {
-        isClickable && safeUrl ? (
-          <a
-            href={safeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class:list={[
-              "inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
-              accent.cta,
-            ]}
-          >
-            <span data-i18n-lang="fr">{ctaFr}</span>
-            <span data-i18n-lang="en">{ctaEn}</span>
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 20 20"
-              fill="currentColor"
-              class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
-              aria-hidden="true"
-            >
-              <path
-                fill-rule="evenodd"
-                d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </a>
         ) : (
           <span
-            class="inline-flex flex-1 cursor-default items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-muted)]"
-            aria-disabled="true"
+            class:list={[
+              "flex size-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-sm font-semibold text-[var(--text-primary)]",
+            ]}
           >
-            <span data-i18n-lang="fr">{I18N.fr.projects.comingSoon}</span>
-            <span data-i18n-lang="en">{I18N.en.projects.comingSoon}</span>
+            {project.title.slice(0, 2)}
           </span>
         )
       }
 
-      {
-        safeRepoUrl && (
-          <a
-            href={safeRepoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
-            aria-label={`${project.title} — GitHub`}
-            title="GitHub"
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2">
+          <h3
+            class="truncate text-base font-semibold tracking-tight text-[var(--text-primary)]"
           >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              class="h-4 w-4"
-              aria-hidden="true"
-            >
-              <path
-                fill-rule="evenodd"
-                clip-rule="evenodd"
-                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
-              />
-            </svg>
-          </a>
+            {project.title}
+          </h3>
+          <span
+            class:list={[
+              "inline-flex shrink-0 items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium",
+              statusBadge.badge,
+            ]}
+          >
+            <span
+              class:list={["h-1.5 w-1.5 rounded-full", statusBadge.dot]}
+              aria-hidden="true"></span>
+            <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
+            <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+          </span>
+        </div>
+
+        <p class="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+          <span data-i18n-lang="fr">{project.tagline.fr}</span>
+          <span data-i18n-lang="en">{project.tagline.en}</span>
+        </p>
+      </div>
+
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 20 20"
+        fill="currentColor"
+        class="size-4 shrink-0 text-[var(--text-muted)] transition-transform duration-200 group-open/card:rotate-180"
+        aria-hidden="true"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z"
+          clip-rule="evenodd"></path>
+      </svg>
+    </summary>
+
+    <div class="border-t border-[var(--border)] px-4 pt-3.5 pb-4">
+      {
+        hostname && (
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)]">
+            <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} />
+            {hostname}
+          </span>
         )
       }
+
+      <p class="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+        <span data-i18n-lang="fr">{project.description.fr}</span>
+        <span data-i18n-lang="en">{project.description.en}</span>
+      </p>
+
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {
+          project.tags.map((tag) => (
+            <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <div class="mt-4 flex items-center gap-2">
+        {
+          isClickable && safeUrl ? (
+            <a
+              href={safeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                "inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
+                accent.cta,
+              ]}
+            >
+              <span data-i18n-lang="fr">{ctaFr}</span>
+              <span data-i18n-lang="en">{ctaEn}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="h-4 w-4 shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+          ) : (
+            <span
+              class="inline-flex flex-1 cursor-default items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-muted)]"
+              aria-disabled="true"
+            >
+              <span data-i18n-lang="fr">{I18N.fr.projects.comingSoon}</span>
+              <span data-i18n-lang="en">{I18N.en.projects.comingSoon}</span>
+            </span>
+          )
+        }
+
+        {
+          safeRepoUrl && (
+            <a
+              href={safeRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              aria-label={`${project.title} — GitHub`}
+              title="GitHub"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </details>
+
+  <!-- ======================================================================
+       2. VERSION DESKTOP / TABLETTE (>= md) : Grande carte Bento Studio
+       ====================================================================== -->
+  <div class="hidden md:flex md:flex-1 md:flex-col">
+    <!-- Aperçu visuel compact -->
+    <div
+      class="relative h-36 w-full overflow-hidden border-b border-[var(--border)] bg-[var(--bg-subtle)]"
+    >
+      {
+        project.previewImage ? (
+          <img
+            src={project.previewImage}
+            alt={project.title}
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div class="preview-dot-grid relative flex h-full w-full flex-col items-center justify-center p-5">
+            <div
+              class:list={[
+                "pointer-events-none absolute inset-0 bg-gradient-to-br opacity-90",
+                accent.glow,
+              ]}
+            />
+            {project.logo ? (
+              <img
+                src={project.logo}
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+                decoding="async"
+                class="relative size-14 drop-shadow-md transition-transform duration-300 group-hover:scale-105"
+              />
+            ) : (
+              <span class="relative text-lg font-semibold tracking-tight text-[var(--text-primary)]">
+                {project.title}
+              </span>
+            )}
+            {hostname && (
+              <span class="relative mt-3 inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/85 px-2.5 py-1 font-mono text-[11px] text-[var(--text-muted)] backdrop-blur-sm">
+                <span class:list={["h-1.5 w-1.5 rounded-full", accent.dot]} />
+                {hostname}
+              </span>
+            )}
+          </div>
+        )
+      }
+
+      <!-- Badge statut sémantique flottant -->
+      <div class="absolute top-3 right-3">
+        <span
+          class:list={[
+            "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium backdrop-blur-md",
+            statusBadge.badge,
+          ]}
+        >
+          <span
+            class:list={["h-1.5 w-1.5 rounded-full", statusBadge.dot]}
+            aria-hidden="true"></span>
+          <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
+          <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- Contenu principal -->
+    <div class="flex flex-1 flex-col p-5">
+      <h3
+        class="text-base font-semibold tracking-tight text-[var(--text-primary)]"
+      >
+        {project.title}
+      </h3>
+
+      <p class="mt-1 text-sm font-medium text-[var(--text-secondary)]">
+        <span data-i18n-lang="fr">{project.tagline.fr}</span>
+        <span data-i18n-lang="en">{project.tagline.en}</span>
+      </p>
+
+      <p class="mt-2 text-xs leading-relaxed text-[var(--text-muted)] sm:text-[13px]">
+        <span data-i18n-lang="fr">{project.description.fr}</span>
+        <span data-i18n-lang="en">{project.description.en}</span>
+      </p>
+
+      <!-- Tags -->
+      <div class="mt-3.5 flex flex-wrap gap-1.5">
+        {
+          project.tags.map((tag) => (
+            <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
+              {tag}
+            </span>
+          ))
+        }
+      </div>
+
+      <!-- Pied de carte : CTA principal -->
+      <div class="mt-auto flex items-center gap-2 pt-4">
+        {
+          isClickable && safeUrl ? (
+            <a
+              href={safeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class:list={[
+                "inline-flex flex-1 items-center justify-center gap-2 rounded-xl border px-3.5 py-2.5 text-sm font-medium transition-colors",
+                accent.cta,
+              ]}
+            >
+              <span data-i18n-lang="fr">{ctaFr}</span>
+              <span data-i18n-lang="en">{ctaEn}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 20 20"
+                fill="currentColor"
+                class="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M5.22 14.78a.75.75 0 0 0 1.06 0l7.22-7.22v5.69a.75.75 0 0 0 1.5 0v-7.5a.75.75 0 0 0-.75-.75h-7.5a.75.75 0 0 0 0 1.5h5.69l-7.22 7.22a.75.75 0 0 0 0 1.06Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </a>
+          ) : (
+            <span
+              class="inline-flex flex-1 cursor-default items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] px-3.5 py-2.5 text-sm font-medium text-[var(--text-muted)]"
+              aria-disabled="true"
+            >
+              <span data-i18n-lang="fr">{I18N.fr.projects.comingSoon}</span>
+              <span data-i18n-lang="en">{I18N.en.projects.comingSoon}</span>
+            </span>
+          )
+        }
+
+        {
+          safeRepoUrl && (
+            <a
+              href={safeRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              aria-label={`${project.title} — GitHub`}
+              title="GitHub"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="h-4 w-4"
+                aria-hidden="true"
+              >
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+            </a>
+          )
+        }
+      </div>
     </div>
   </div>
 </article>
