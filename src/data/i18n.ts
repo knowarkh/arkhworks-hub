@@ -38,6 +38,7 @@ export interface Dictionary {
   };
   footer: {
     tagline: string;
+    status: string;
     github: string;
     kofi: string;
   };
@@ -99,6 +100,7 @@ export const I18N: Record<Locale, Dictionary> = {
     },
     footer: {
       tagline: "Conçu avec soin • Sans pub ni traceurs",
+      status: "Statut",
       github: "GitHub",
       kofi: "Ko-fi",
     },
@@ -158,6 +160,7 @@ export const I18N: Record<Locale, Dictionary> = {
     },
     footer: {
       tagline: "Crafted with care • Ad-free & privacy-first",
+      status: "Status",
       github: "GitHub",
       kofi: "Ko-fi",
     },

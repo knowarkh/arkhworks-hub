@@ -17,9 +17,35 @@ const activeProjects = getActiveProjects();
 const labProjects = getLabProjects();
 const showFilters = shouldShowCategoryFilters();
 
+const statusUrl = sanitizeHttpsUrl(SITE_CONFIG.statusUrl);
 const kofiUrl = SITE_CONFIG.kofi.enabled
   ? sanitizeHttpsUrl(SITE_CONFIG.kofi.url)
   : undefined;
+
+const isProd = import.meta.env.PROD;
+const canonicalUrl = `${SITE_CONFIG.url}/`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${canonicalUrl}#website`,
+      url: canonicalUrl,
+      name: SITE_CONFIG.brand,
+      description: I18N.fr.meta.description,
+      inLanguage: ["fr", "en"],
+    },
+    {
+      "@type": "Organization",
+      "@id": `${canonicalUrl}#organization`,
+      name: SITE_CONFIG.brand,
+      url: canonicalUrl,
+      logo: `${SITE_CONFIG.url}/favicon.svg`,
+      sameAs: [SITE_CONFIG.githubUrl],
+    },
+  ],
+};
 
 const availableCategories = Array.from(
   new Set(activeProjects.map((p) => p.category)),
@@ -35,7 +61,7 @@ const availableCategories = Array.from(
 
     <title>{I18N.fr.meta.title}</title>
     <meta name="description" content={I18N.fr.meta.description} />
-    <link rel="canonical" href={SITE_CONFIG.url} />
+    <link rel="canonical" href={canonicalUrl} />
 
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
@@ -43,8 +69,10 @@ const availableCategories = Array.from(
 
     <!-- OpenGraph & Twitter Card -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={SITE_CONFIG.url} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:site_name" content={SITE_CONFIG.brand} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:title" content={I18N.fr.meta.title} />
     <meta property="og:description" content={I18N.fr.meta.description} />
     <meta property="og:image" content={`${SITE_CONFIG.url}/og-image.png`} />
@@ -55,6 +83,25 @@ const availableCategories = Array.from(
     <meta name="twitter:title" content={I18N.fr.meta.title} />
     <meta name="twitter:description" content={I18N.fr.meta.description} />
     <meta name="twitter:image" content={`${SITE_CONFIG.url}/og-image.png`} />
+
+    <!-- Données structurées JSON-LD (Schema.org) -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+    {/* Vercel Web Analytics (sans cookies, chargé uniquement en production) */}
+    {
+      isProd && (
+        <>
+          <script is:inline>
+            window.va =
+              window.va ||
+              function () {
+                (window.vaq = window.vaq || []).push(arguments);
+              };
+          </script>
+          <script is:inline defer src="/_vercel/insights/script.js" />
+        </>
+      )
+    }
 
     <!-- Anti-FOUC : applique le thème (Dark par défaut) et la langue avant le premier rendu -->
     <script is:inline>
@@ -448,6 +495,23 @@ const availableCategories = Array.from(
           aria-label="Liens externes"
           class="flex flex-wrap items-center gap-3"
         >
+          {
+            statusUrl && (
+              <a
+                href={statusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              >
+                <span
+                  class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
+                  aria-hidden="true"
+                />
+                <span data-i18n-lang="fr">{I18N.fr.footer.status}</span>
+                <span data-i18n-lang="en">{I18N.en.footer.status}</span>
+              </a>
+            )
+          }
           <a
             href={SITE_CONFIG.githubUrl}
             target="_blank"

@@ -3,6 +3,7 @@ export interface SiteConfig {
   readonly domain: string;
   readonly url: string;
   readonly githubUrl: string;
+  readonly statusUrl: string;
   readonly kofi: {
     readonly enabled: boolean;
     readonly url: string;
@@ -15,6 +16,7 @@ export const SITE_CONFIG: SiteConfig = {
   domain: "arkhworks.com",
   url: "https://arkhworks.com",
   githubUrl: "https://github.com/knowarkh",
+  statusUrl: "https://status.arkhworks.com",
   // Désactivé tant que la page Ko-fi n'est pas ouverte
   kofi: {
     enabled: false,

@@ -128,7 +128,7 @@ export const PROJECTS: readonly HubProject[] = [
     status: "alpha",
     visible: true,
     featured: true,
-    comingSoon: true,
+    comingSoon: false,
     accentColor: "sky",
     url: `https://solarsystem.${SITE_CONFIG.domain}`,
     logo: "/logos/solarsystem.svg",
