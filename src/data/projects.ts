@@ -24,6 +24,7 @@ export interface HubProject {
   id: string;
   category: ProjectCategory;
   status: ProjectStatus;
+  version?: string;      // Libellé de version optionnel affiché dans le badge (ex. "v1.0.0")
   visible: boolean;      // Permet de préparer une fiche sans la publier
   featured?: boolean;    // Mise en avant en haut de grille Bento
   comingSoon?: boolean;  // Affiche le sous-domaine cible mais désactive le CTA (« Bientôt disponible »)
@@ -51,7 +52,8 @@ export const PROJECTS: readonly HubProject[] = [
   {
     id: "stagecleared",
     category: "web-app",
-    status: "beta",
+    status: "live",
+    version: "v1.0.0",
     visible: true,
     featured: true,
     comingSoon: true,
@@ -79,7 +81,8 @@ export const PROJECTS: readonly HubProject[] = [
   {
     id: "innersleeve",
     category: "web-app",
-    status: "beta",
+    status: "live",
+    version: "v1.0.0",
     visible: true,
     featured: true,
     comingSoon: true,

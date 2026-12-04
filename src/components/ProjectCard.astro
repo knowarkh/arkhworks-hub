@@ -136,8 +136,16 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
             <span
               class:list={["h-1.5 w-1.5 rounded-full", statusBadge.dot]}
               aria-hidden="true"></span>
-            <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
-            <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+            {
+              project.version ? (
+                <span class="font-mono">{project.version}</span>
+              ) : (
+                <>
+                  <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
+                  <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+                </>
+              )
+            }
           </span>
         </div>
 
@@ -317,8 +325,16 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
           <span
             class:list={["h-1.5 w-1.5 rounded-full", statusBadge.dot]}
             aria-hidden="true"></span>
-          <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
-          <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+          {
+            project.version ? (
+              <span class="font-mono">{project.version}</span>
+            ) : (
+              <>
+                <span data-i18n-lang="fr">{I18N.fr.status[project.status]}</span>
+                <span data-i18n-lang="en">{I18N.en.status[project.status]}</span>
+              </>
+            )
+          }
         </span>
       </div>
     </div>
