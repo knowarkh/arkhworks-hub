@@ -107,7 +107,7 @@ export const PROJECTS: readonly HubProject[] = [
   {
     id: "solar-system-3d",
     category: "3d-game",
-    status: "alpha",
+    status: "beta",
     visible: true,
     featured: true,
     comingSoon: false,
@@ -152,6 +152,26 @@ export const PROJECTS: readonly HubProject[] = [
     tags: {
       fr: ["Cinéma", "Séries", "Culture"],
       en: ["Cinema", "TV Series", "Culture"],
+    },
+  },
+  {
+    id: "vergence",
+    category: "web-app",
+    status: "concept",
+    visible: true,
+    accentColor: "emerald",
+    title: "Vergence",
+    tagline: {
+      fr: "Vergence — Suite optique Web & Atelier",
+      en: "Vergence — Optical Web & Workshop Suite",
+    },
+    description: {
+      fr: "Compagnon hors-ligne pour opticiens : calculs d'atelier, simulateur d'épaisseur de verres 2D/3D et agent local Rust pour palpeurs.",
+      en: "Offline companion for opticians: workshop optometry tools, 2D/3D lens thickness simulator, and a local Rust tracer agent.",
+    },
+    tags: {
+      fr: ["Optique", "PWA / 3D", "Rust"],
+      en: ["Optics", "PWA / 3D", "Rust"],
     },
   },
   {
