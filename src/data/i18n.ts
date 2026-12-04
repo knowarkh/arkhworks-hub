@@ -8,7 +8,6 @@ export interface Dictionary {
     description: string;
   };
   nav: {
-    switchLang: string;
     toggleTheme: string;
     kofi: string;
   };
@@ -29,7 +28,6 @@ export interface Dictionary {
   lab: {
     title: string;
     subtitle: string;
-    toggleExpand: string;
   };
   support: {
     title: string;
@@ -52,7 +50,6 @@ export const I18N: Record<Locale, Dictionary> = {
         "De la musique au jeu vidéo en passant par le cinéma : InnerSleeve, StageCleared, Solar System 3D et quelques projets construits sur mon temps libre.",
     },
     nav: {
-      switchLang: "Passer en anglais",
       toggleTheme: "Basculer le thème clair / sombre",
       kofi: "Ko-fi",
     },
@@ -91,7 +88,6 @@ export const I18N: Record<Locale, Dictionary> = {
       title: "Dans l'atelier",
       subtitle:
         "Quelques idées et prototypes en cours de maturation — sans promesse de date, juste le plaisir d'explorer.",
-      toggleExpand: "Afficher / masquer l'atelier",
     },
     support: {
       title: "Soutenir l'atelier",
@@ -112,7 +108,6 @@ export const I18N: Record<Locale, Dictionary> = {
         "From music to gaming and cinema: InnerSleeve, StageCleared, Solar System 3D, and a few tools built in my spare time.",
     },
     nav: {
-      switchLang: "Switch to French",
       toggleTheme: "Toggle light / dark theme",
       kofi: "Ko-fi",
     },
@@ -151,7 +146,6 @@ export const I18N: Record<Locale, Dictionary> = {
       title: "In the Lab",
       subtitle:
         "A few ideas and prototypes currently taking shape — no fixed dates, just the joy of exploring.",
-      toggleExpand: "Toggle lab section",
     },
     support: {
       title: "Support the workshop",

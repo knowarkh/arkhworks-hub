@@ -37,7 +37,7 @@ export interface HubProject {
   description: LocalizedText;
   highlights?: LocalizedList;
   ctaLabel?: LocalizedText;
-  tags: string[];
+  tags: LocalizedList;
 }
 
 /**
@@ -67,23 +67,14 @@ export const PROJECTS: readonly HubProject[] = [
       fr: "Suivez vos jeux terminés sans création de compte : notation centésimale, radar de goûts, rétrospective visuelle partageable et sauvegarde locale complète.",
       en: "Track every game you finish with zero account required: 100-point scoring, taste radar, shareable visual recaps, and full local ownership.",
     },
-    highlights: {
-      fr: [
-        "Zéro compte requis, 100 % Local-First",
-        "Notation centésimale & radar de goûts",
-        "Rétrospective visuelle partageable",
-      ],
-      en: [
-        "Zero account required, 100% Local-First",
-        "100-point scoring & taste radar",
-        "Shareable visual recaps",
-      ],
-    },
     ctaLabel: {
       fr: "Ouvrir StageCleared",
       en: "Open StageCleared",
     },
-    tags: ["Jeux vidéo", "Local-First", "PWA"],
+    tags: {
+      fr: ["Jeux vidéo", "Local-First", "PWA"],
+      en: ["Gaming", "Local-First", "PWA"],
+    },
   },
   {
     id: "innersleeve",
@@ -104,23 +95,14 @@ export const PROJECTS: readonly HubProject[] = [
       fr: "Redécouvrez l'expérience des pochettes vinyles : coulisses de studio, influences et samples reliés, tracklists vérifiées et conseils d'écoute selon votre matériel.",
       en: "Rediscover the physical inner sleeve ritual: studio stories, connected musical roots and samples, verified tracklists, and tailored listening guidance.",
     },
-    highlights: {
-      fr: [
-        "Crédits, studios & tracklists vérifiés",
-        "Arbre d'influences & samples reliés",
-        "Guide d'écoute & recommandations matériel",
-      ],
-      en: [
-        "Verified studio credits & tracklists",
-        "Connected musical roots & samples",
-        "Listening guide & gear matching",
-      ],
-    },
     ctaLabel: {
       fr: "Ouvrir InnerSleeve",
       en: "Open InnerSleeve",
     },
-    tags: ["Musique", "Hi-Fi", "PWA"],
+    tags: {
+      fr: ["Musique", "Hi-Fi", "PWA"],
+      en: ["Music", "Hi-Fi", "PWA"],
+    },
   },
   {
     id: "solar-system-3d",
@@ -141,23 +123,14 @@ export const PROJECTS: readonly HubProject[] = [
       fr: "Naviguez librement entre les planètes directement depuis le navigateur grâce à une scène WebGL fluide construite avec Three.js.",
       en: "Freely navigate across planets right in your browser through a smooth real-time WebGL scene built with Three.js.",
     },
-    highlights: {
-      fr: [
-        "Scène WebGL fluide en temps réel",
-        "Navigation libre entre les planètes",
-        "Directement dans le navigateur",
-      ],
-      en: [
-        "Smooth real-time WebGL scene",
-        "Free navigation across planets",
-        "Runs directly in the browser",
-      ],
-    },
     ctaLabel: {
       fr: "Ouvrir SolarSystem3D",
       en: "Open SolarSystem3D",
     },
-    tags: ["WebGL", "Three.js", "3D"],
+    tags: {
+      fr: ["WebGL", "Three.js", "3D"],
+      en: ["WebGL", "Three.js", "3D"],
+    },
   },
 
   // ── Dans l'atelier / In the Lab (Pistes futures) ──────────────────────────
@@ -176,11 +149,10 @@ export const PROJECTS: readonly HubProject[] = [
       fr: "L'esprit InnerSleeve appliqué au 7e art : réalisateurs, sagas, coulisses et culture pop.",
       en: "The InnerSleeve spirit applied to film & TV: directors, sagas, behind-the-scenes, and pop culture.",
     },
-    highlights: {
-      fr: [],
-      en: [],
+    tags: {
+      fr: ["Cinéma", "Séries", "Culture"],
+      en: ["Cinema", "TV Series", "Culture"],
     },
-    tags: ["Cinéma", "Séries", "Culture"],
   },
   {
     id: "animated-short-3d",
@@ -197,11 +169,10 @@ export const PROJECTS: readonly HubProject[] = [
       fr: "Expérimentation de narration et de mise en scène temps réel sous Unreal Engine.",
       en: "Real-time storytelling and filmmaking experiment powered by Unreal Engine.",
     },
-    highlights: {
-      fr: [],
-      en: [],
+    tags: {
+      fr: ["Unreal Engine", "Animation", "3D"],
+      en: ["Unreal Engine", "Animation", "3D"],
     },
-    tags: ["Unreal Engine", "Animation", "3D"],
   },
 ];
 

@@ -178,9 +178,10 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
 
       <div class="mt-3 flex flex-wrap gap-1.5">
         {
-          project.tags.map((tag) => (
+          project.tags.fr.map((tagFr, index) => (
             <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-              {tag}
+              <span data-i18n-lang="fr">{tagFr}</span>
+              <span data-i18n-lang="en">{project.tags.en[index] ?? tagFr}</span>
             </span>
           ))
         }
@@ -343,9 +344,10 @@ const ctaEn = project.ctaLabel?.en ?? I18N.en.projects.defaultCta;
       <!-- Tags -->
       <div class="mt-3.5 flex flex-wrap gap-1.5">
         {
-          project.tags.map((tag) => (
+          project.tags.fr.map((tagFr, index) => (
             <span class="rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-muted)]">
-              {tag}
+              <span data-i18n-lang="fr">{tagFr}</span>
+              <span data-i18n-lang="en">{project.tags.en[index] ?? tagFr}</span>
             </span>
           ))
         }
