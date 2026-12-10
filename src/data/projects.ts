@@ -85,7 +85,7 @@ export const PROJECTS: readonly HubProject[] = [
     version: "v1.0.0",
     visible: true,
     featured: true,
-    comingSoon: true,
+    comingSoon: false,
     accentColor: "amber",
     url: `https://innersleeve.${SITE_CONFIG.domain}`,
     logo: "/logos/innersleeve.svg",
