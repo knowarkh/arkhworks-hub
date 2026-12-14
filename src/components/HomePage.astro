@@ -1,0 +1,193 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ProjectCard from "./ProjectCard.astro";
+import LabSection from "./LabSection.astro";
+import {
+  getActiveProjects,
+  getLabProjects,
+  shouldShowCategoryFilters,
+  type ProjectCategory,
+} from "../data/projects";
+import { I18N, type Locale } from "../data/i18n";
+import { SITE_CONFIG, sanitizeHttpsUrl } from "../data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = I18N[locale];
+
+const activeProjects = getActiveProjects();
+const labProjects = getLabProjects();
+const showFilters = shouldShowCategoryFilters();
+const kofiUrl = SITE_CONFIG.kofi.enabled
+  ? sanitizeHttpsUrl(SITE_CONFIG.kofi.url)
+  : undefined;
+
+const availableCategories = Array.from(
+  new Set(activeProjects.map((p) => p.category)),
+) as ProjectCategory[];
+
+const canonicalPath = locale === "en" ? "/en/" : "/";
+const canonicalUrl = `${SITE_CONFIG.url}${canonicalPath}`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_CONFIG.url}/#website`,
+      url: canonicalUrl,
+      name: SITE_CONFIG.brand,
+      description: t.meta.description,
+      inLanguage: locale,
+    },
+    {
+      "@type": "Organization",
+      "@id": `${SITE_CONFIG.url}/#organization`,
+      name: SITE_CONFIG.brand,
+      url: `${SITE_CONFIG.url}/`,
+      logo: `${SITE_CONFIG.url}/favicon.svg`,
+      sameAs: [SITE_CONFIG.githubUrl],
+    },
+  ],
+};
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.meta.title}
+  description={t.meta.description}
+  canonicalPath={canonicalPath}
+  alternatePaths={{ fr: "/", en: "/en/" }}
+  jsonLd={jsonLd}
+>
+  <!-- 1. Hero compact -->
+  <section aria-labelledby="hero-heading">
+    <p
+      class="inline-flex items-center gap-2 text-[11px] font-semibold tracking-[0.14em] text-amber-600 uppercase dark:text-amber-400"
+    >
+      <span class="h-1.5 w-1.5 rounded-full bg-amber-500" aria-hidden="true"
+      ></span>
+      <span>{t.hero.eyebrow}</span>
+    </p>
+
+    <h1
+      id="hero-heading"
+      class="mt-2 text-balance text-2xl font-semibold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-[2.25rem] lg:leading-[1.15]"
+    >
+      {t.hero.title}
+    </h1>
+
+    <p
+      class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base"
+    >
+      {t.hero.subtitle}
+    </p>
+
+    <!-- 3 piliers (ligne éditoriale sobre avec séparateurs /) -->
+    <ul
+      class="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[var(--text-muted)]"
+      aria-label={t.hero.principlesAria}
+    >
+      {
+        t.hero.pillars.map((pillar, index) => (
+          <li class="inline-flex items-center gap-2.5">
+            {index > 0 && (
+              <span
+                class="font-normal text-amber-500/75 select-none"
+                aria-hidden="true"
+              >
+                /
+              </span>
+            )}
+            <span>{pillar}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 2. Grille principale « Projets » -->
+  <section aria-labelledby="projects-heading" class="mt-6 sm:mt-8">
+    <h2 class="sr-only" id="projects-heading">{t.projects.sectionLabel}</h2>
+
+    {/* Barre de filtres automatique dès 4+ projets actifs */}
+    {
+      showFilters && (
+        <div
+          class="mb-6 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label={t.projects.filtersAria}
+        >
+          <button
+            type="button"
+            data-filter-btn="all"
+            aria-pressed="true"
+            class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] aria-pressed:border-[var(--border-strong)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+          >
+            {t.filters.all}
+          </button>
+          {availableCategories.map((cat) => (
+            <button
+              type="button"
+              data-filter-btn={cat}
+              aria-pressed="false"
+              class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] aria-pressed:border-[var(--border-strong)] aria-pressed:bg-[var(--text-primary)] aria-pressed:text-[var(--bg)]"
+            >
+              {t.filters[cat]}
+            </button>
+          ))}
+        </div>
+      )
+    }
+
+    <div
+      class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3"
+      data-projects-grid
+    >
+      {
+        activeProjects.map((project) => (
+          <ProjectCard project={project} locale={locale} />
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 3. Section secondaire « Dans l'atelier » -->
+  <LabSection projects={labProjects} locale={locale} />
+
+  <!-- 4. Bloc « Soutenir l'atelier » (Ko-fi — affiché uniquement si activé) -->
+  {
+    kofiUrl && (
+      <section
+        aria-labelledby="support-heading"
+        class="bento-card mt-14 rounded-2xl p-6 sm:mt-16 sm:p-7"
+        data-accent="amber"
+      >
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div class="max-w-xl">
+            <h2
+              id="support-heading"
+              class="text-base font-semibold tracking-tight text-[var(--text-primary)] sm:text-lg"
+            >
+              {t.support.title}
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-[var(--text-muted)]">
+              {t.support.text}
+            </p>
+          </div>
+          <a
+            href={kofiUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-amber-500/35 bg-amber-500/15 px-4 py-2.5 text-sm font-medium text-amber-800 transition-colors hover:bg-amber-500/25 dark:text-amber-200"
+          >
+            {t.support.button}
+          </a>
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>

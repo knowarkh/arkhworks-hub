@@ -1,0 +1,469 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+import Logo from "../components/Logo.astro";
+import { I18N, type Locale } from "../data/i18n";
+import { SITE_CONFIG, sanitizeHttpsUrl } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  canonicalPath: string;
+  alternatePaths: {
+    fr: string;
+    en: string;
+  };
+  jsonLd?: Record<string, unknown>;
+}
+
+const { locale, title, description, canonicalPath, alternatePaths, jsonLd } =
+  Astro.props;
+
+const t = I18N[locale];
+const isProd = import.meta.env.PROD;
+const canonicalUrl = `${SITE_CONFIG.url}${canonicalPath}`;
+const frUrl = `${SITE_CONFIG.url}${alternatePaths.fr}`;
+const enUrl = `${SITE_CONFIG.url}${alternatePaths.en}`;
+const homePath = locale === "en" ? "/en/" : "/";
+const privacyPath = locale === "en" ? "/en/privacy/" : "/privacy/";
+
+const statusUrl = sanitizeHttpsUrl(SITE_CONFIG.statusUrl);
+const kofiUrl = SITE_CONFIG.kofi.enabled
+  ? sanitizeHttpsUrl(SITE_CONFIG.kofi.url)
+  : undefined;
+
+const ogLocale = locale === "en" ? "en_US" : "fr_FR";
+const ogLocaleAlternate = locale === "en" ? "fr_FR" : "en_US";
+---
+
+<!doctype html>
+<html lang={locale} data-lang={locale} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Balises hreflang pour le référencement multilingue FR / EN -->
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+
+    <!-- OpenGraph & Twitter Card -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={SITE_CONFIG.brand} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={`${SITE_CONFIG.url}/og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={`${SITE_CONFIG.url}/og-image.png`} />
+
+    <!-- Données structurées JSON-LD (Schema.org) -->
+    {
+      jsonLd && (
+        <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+      )
+    }
+
+    {/* Vercel Web Analytics (sans cookies, chargé uniquement en production) */}
+    {
+      isProd && (
+        <>
+          <script is:inline>
+            window.va =
+              window.va ||
+              function () {
+                (window.vaq = window.vaq || []).push(arguments);
+              };
+          </script>
+          <script is:inline defer src="/_vercel/insights/script.js" />
+        </>
+      )
+    }
+
+    <!-- Anti-FOUC : applique le thème (Dark par défaut) avant le premier rendu -->
+    <script is:inline>
+      (() => {
+        try {
+          const savedTheme = localStorage.getItem("arkhworks-theme");
+          const isDark = savedTheme ? savedTheme === "dark" : true;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch {
+          // Repli silencieux sur le thème sombre
+        }
+      })();
+    </script>
+  </head>
+
+  <body class="selection:bg-amber-500/25 selection:text-[var(--text-primary)]">
+    <!-- Lueur d'ambiance très discrète en haut de page -->
+    <div
+      aria-hidden="true"
+      class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-72 bg-[radial-gradient(ellipse_60%_50%_at_50%_-10%,rgba(245,158,11,0.08),transparent)]"
+    >
+    </div>
+
+    <!-- Barre supérieure minimaliste -->
+    <header
+      class="sticky top-0 z-20 border-b border-[var(--border)] bg-[var(--bg)]/80 backdrop-blur-md"
+    >
+      <div
+        class="mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6"
+      >
+        <a
+          href={homePath}
+          class="rounded-lg py-1 transition-opacity hover:opacity-90"
+          aria-label={t.nav.homeAria}
+        >
+          <Logo variant="horizontal" size="md" />
+        </a>
+
+        <div class="flex items-center gap-2.5">
+          <!-- Switch tactile FR / EN : vrais liens HTML crawlables (/ et /en/) -->
+          <nav
+            class="relative inline-flex h-9 items-center rounded-full border border-[var(--border-strong)] bg-[var(--surface)]/90 p-1 shadow-2xs transition-colors duration-200 hover:border-amber-500/45 dark:hover:border-amber-400/45"
+            aria-label={t.nav.languageAria}
+          >
+            <div
+              class="relative grid grid-cols-2 items-center text-[11px] font-bold tracking-wide"
+            >
+              <span
+                aria-hidden="true"
+                class="lang-slider pointer-events-none absolute inset-y-0 left-0 w-1/2 rounded-full border border-amber-500/40 bg-amber-500/15 shadow-xs dark:border-amber-400/40 dark:bg-amber-500/20"
+              ></span>
+
+              <a
+                href={alternatePaths.fr}
+                hreflang="fr"
+                aria-label="Français"
+                aria-current={locale === "fr" ? "page" : undefined}
+                class:list={[
+                  "relative z-10 flex h-7 w-9 items-center justify-center rounded-full transition-colors duration-200",
+                  locale === "fr"
+                    ? "text-amber-700 dark:text-amber-300"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+                ]}
+              >
+                FR
+              </a>
+              <a
+                href={alternatePaths.en}
+                hreflang="en"
+                aria-label="English"
+                aria-current={locale === "en" ? "page" : undefined}
+                class:list={[
+                  "relative z-10 flex h-7 w-9 items-center justify-center rounded-full transition-colors duration-200",
+                  locale === "en"
+                    ? "text-amber-700 dark:text-amber-300"
+                    : "text-[var(--text-muted)] hover:text-[var(--text-primary)]",
+                ]}
+              >
+                EN
+              </a>
+            </div>
+          </nav>
+
+          <!-- Switch Thème Dark / Light -->
+          <!-- 1. Mobile (< sm) : Bouton carré compact 36x36 -->
+          <button
+            type="button"
+            data-theme-toggle
+            class="group flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--surface)] text-[var(--text-muted)] transition-all hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] active:scale-95 sm:hidden"
+            aria-label={t.nav.toggleTheme}
+            title="Dark / Light"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="hidden size-4 text-amber-400 transition-transform duration-300 group-hover:rotate-45 dark:block"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="block size-4 text-indigo-500 transition-transform duration-300 group-hover:-rotate-12 dark:hidden"
+              aria-hidden="true"
+            >
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+
+          <!-- 2. Desktop (>= sm) : Rail tactile Soleil / Lune + pastille coulissante -->
+          <button
+            type="button"
+            role="switch"
+            aria-checked="true"
+            data-theme-toggle
+            class="group relative hidden h-9 w-16 shrink-0 cursor-pointer items-center rounded-full border border-amber-300/70 bg-amber-100/90 p-1 shadow-2xs transition-colors duration-200 hover:border-amber-400 sm:inline-flex dark:border-indigo-500/35 dark:bg-slate-950/85 dark:hover:border-indigo-400/60"
+            aria-label={t.nav.toggleTheme}
+            title="Dark / Light"
+          >
+            <div
+              class="pointer-events-none flex w-full items-center justify-between px-1 select-none"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 text-amber-400 opacity-0 transition-opacity duration-200 dark:opacity-45 dark:group-hover:opacity-90"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="size-4 text-indigo-400 opacity-45 transition-opacity duration-200 group-hover:opacity-90 dark:opacity-0 dark:group-hover:opacity-0"
+                aria-hidden="true"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+            </div>
+
+            <span
+              aria-hidden="true"
+              class="theme-thumb absolute left-1 flex size-7 items-center justify-center rounded-full border border-amber-200 bg-white text-amber-500 shadow-md shadow-amber-500/15 dark:border-indigo-500/50 dark:bg-indigo-950 dark:text-indigo-300 dark:shadow-indigo-950/60"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                fill-opacity="0.25"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="hidden size-4 dark:block"
+              >
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+              </svg>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                fill-opacity="0.3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="block size-4 dark:hidden"
+              >
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path>
+                <path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path>
+                <path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path>
+                <path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path>
+                <path d="m19.07 4.93-1.41 1.41"></path>
+              </svg>
+            </span>
+          </button>
+
+          {
+            kofiUrl && (
+              <a
+                href={kofiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hidden items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/20 sm:inline-flex dark:text-amber-300"
+              >
+                <span>{t.nav.kofi}</span>
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-5xl px-4 pt-6 pb-12 sm:px-6 sm:pt-9 sm:pb-14">
+      <slot />
+    </main>
+
+    <!-- Footer sobre -->
+    <footer class="border-t border-[var(--border)]">
+      <div
+        class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between sm:px-6"
+      >
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="font-medium text-[var(--text-secondary)]">
+            © {SITE_CONFIG.copyrightYear} {SITE_CONFIG.brand}
+          </span>
+          <span aria-hidden="true">·</span>
+          <span>{t.footer.tagline}</span>
+        </div>
+
+        <nav
+          aria-label={t.footer.linksAria}
+          class="flex flex-wrap items-center gap-2.5 sm:gap-3"
+        >
+          <a
+            href={privacyPath}
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <span>{t.footer.privacy}</span>
+          </a>
+          {
+            statusUrl && (
+              <a
+                href={statusUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+              >
+                <span
+                  class="h-2 w-2 shrink-0 rounded-full bg-emerald-500"
+                  aria-hidden="true"
+                />
+                <span>{t.footer.status}</span>
+              </a>
+            )
+          }
+          <a
+            href={SITE_CONFIG.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="currentColor"
+              class="h-3.5 w-3.5 shrink-0"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+              />
+            </svg>
+            <span>{t.footer.github}</span>
+          </a>
+          {
+            kofiUrl && (
+              <a
+                href={kofiUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-700 transition-colors hover:bg-amber-500/20 dark:text-amber-300"
+              >
+                <span>{t.footer.kofi}</span>
+              </a>
+            )
+          }
+        </nav>
+      </div>
+    </footer>
+
+    <!-- Micro-interactions client minimalistes (Thème + Filtres auto) -->
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const themeToggles = document.querySelectorAll("[data-theme-toggle]");
+
+        function syncThemeUI(isDark) {
+          root.classList.toggle("dark", isDark);
+          themeToggles.forEach((btn) => {
+            if (btn.getAttribute("role") === "switch") {
+              btn.setAttribute("aria-checked", String(isDark));
+            }
+          });
+        }
+
+        syncThemeUI(root.classList.contains("dark"));
+
+        themeToggles.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const nextDark = !root.classList.contains("dark");
+            syncThemeUI(nextDark);
+            try {
+              localStorage.setItem(
+                "arkhworks-theme",
+                nextDark ? "dark" : "light",
+              );
+            } catch {}
+          });
+        });
+
+        // Filtres de catégorie (actifs automatiquement dès 4+ projets)
+        const filterButtons = document.querySelectorAll("[data-filter-btn]");
+        const projectCards = document.querySelectorAll("[data-project-card]");
+
+        if (filterButtons.length > 0 && projectCards.length > 0) {
+          filterButtons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const selected = btn.getAttribute("data-filter-btn") || "all";
+
+              filterButtons.forEach((b) => {
+                b.setAttribute("aria-pressed", String(b === btn));
+              });
+
+              projectCards.forEach((card) => {
+                const cat = card.getAttribute("data-category");
+                const visible = selected === "all" || cat === selected;
+                card.classList.toggle("hidden", !visible);
+              });
+            });
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

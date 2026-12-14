@@ -1,12 +1,14 @@
 ---
 import type { AccentColor, HubProject } from "../data/projects";
-import { I18N } from "../data/i18n";
+import { I18N, type Locale } from "../data/i18n";
 
 interface Props {
   projects: HubProject[];
+  locale: Locale;
 }
 
-const { projects } = Astro.props;
+const { projects, locale } = Astro.props;
+const t = I18N[locale];
 
 const labAccentStyles: Record<
   AccentColor,
@@ -68,8 +70,7 @@ const labAccentStyles: Record<
                 id="lab-heading"
                 class="text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base"
               >
-                <span data-i18n-lang="fr">{I18N.fr.lab.title}</span>
-                <span data-i18n-lang="en">{I18N.en.lab.title}</span>
+                {t.lab.title}
               </h2>
               <span class="inline-flex h-5 min-w-5 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg-subtle)] px-1.5 font-mono text-[11px] font-medium text-[var(--text-muted)]">
                 {projects.length}
@@ -77,8 +78,7 @@ const labAccentStyles: Record<
             </div>
 
             <p class="mt-1 truncate text-xs text-[var(--text-muted)] sm:text-sm">
-              <span data-i18n-lang="fr">{I18N.fr.lab.subtitle}</span>
-              <span data-i18n-lang="en">{I18N.en.lab.subtitle}</span>
+              {t.lab.subtitle}
             </p>
           </div>
 
@@ -129,43 +129,30 @@ const labAccentStyles: Record<
                           accent.badge,
                         ]}
                       >
-                        <span data-i18n-lang="fr">
-                          {I18N.fr.filters[item.category]}
-                        </span>
-                        <span data-i18n-lang="en">
-                          {I18N.en.filters[item.category]}
-                        </span>
+                        {t.filters[item.category]}
                       </span>
                       <span class="inline-flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)]">
                         <span
                           class:list={["h-1.5 w-1.5 rounded-full", accent.dot]}
                           aria-hidden="true"
                         />
-                        <span data-i18n-lang="fr">
-                          {I18N.fr.status[item.status]}
-                        </span>
-                        <span data-i18n-lang="en">
-                          {I18N.en.status[item.status]}
-                        </span>
+                        {t.status[item.status]}
                       </span>
                     </div>
 
                     <h3 class="mt-2.5 text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:text-base">
-                      <span data-i18n-lang="fr">{item.tagline.fr}</span>
-                      <span data-i18n-lang="en">{item.tagline.en}</span>
+                      {item.tagline[locale]}
                     </h3>
 
                     <p class="mt-1 text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
-                      <span data-i18n-lang="fr">{item.description.fr}</span>
-                      <span data-i18n-lang="en">{item.description.en}</span>
+                      {item.description[locale]}
                     </p>
                   </div>
 
                   <div class="relative mt-3 flex flex-wrap gap-1.5">
-                    {item.tags.fr.map((tagFr, index) => (
+                    {item.tags[locale].map((tag) => (
                       <span class="rounded-md border border-[var(--border)] bg-[var(--surface)]/80 px-2 py-0.5 text-[11px] text-[var(--text-muted)]">
-                        <span data-i18n-lang="fr">{tagFr}</span>
-                        <span data-i18n-lang="en">{item.tags.en[index] ?? tagFr}</span>
+                        {tag}
                       </span>
                     ))}
                   </div>

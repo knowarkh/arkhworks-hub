@@ -106,12 +106,6 @@ html.dark {
   box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18), 0 16px 40px -20px rgba(16, 185, 129, 0.35);
 }
 
-/* Bascule i18n FR / EN sans hydratation JS lourde */
-html[data-lang="en"] [data-i18n-lang="fr"],
-html[data-lang="fr"] [data-i18n-lang="en"] {
-  display: none !important;
-}
-
 /* Pastille coulissante FR / EN (rail tactile façon lootbase) */
 .lang-slider {
   transform: translateX(0%);
